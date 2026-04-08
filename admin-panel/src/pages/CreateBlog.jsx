@@ -27,7 +27,9 @@ function CreateBlog() {
                 }
             );
 
-            alert("Blog Created Successfully");
+            toast.success(
+                "Blog Created Successfully"
+            );
 
             window.location.href =
                 "/dashboard";
