@@ -41,6 +41,12 @@ exports.register = async (req, res) => {
         res.status(201).json({
             message: "User Registered Successfully",
             token: generateToken(user),
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
         });
 
     } catch (error) {
@@ -77,6 +83,12 @@ exports.login = async (req, res) => {
         res.status(200).json({
             message: "Login Successful",
             token: generateToken(user),
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
         });
 
     } catch (error) {

@@ -24,7 +24,7 @@ exports.createBlog = async (req, res) => {
 
         const blog = await Blog.create({
             title,
-            slug: slugify(title, { lower: true }),
+            slug:slugify(title, { lower: true }) +"-" + Date.now(),
             content,
             metaTitle,
             metaDescription,
