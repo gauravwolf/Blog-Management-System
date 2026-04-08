@@ -38,6 +38,11 @@ exports.updateUser = async (req, res) => {
 // Delete User
 exports.deleteUser = async (req, res) => {
     try {
+        if (req.user.id === req.params.id) {
+            return res.status(400).json({
+                message: "You cannot delete your own account",
+            });
+        }
         await User.findByIdAndDelete(req.params.id);
 
         res.status(200).json({
